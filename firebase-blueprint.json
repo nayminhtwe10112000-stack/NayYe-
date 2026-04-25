@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastActive": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "DictionaryEntry": {
+      "title": "Dictionary Entry",
+      "description": "A mapping from Myanmar Unicode to Myanglish phonetics",
+      "type": "object",
+      "properties": {
+        "mm": { "type": "string", "description": "Myanmar Unicode word" },
+        "en": { "type": "string", "description": "Myanglish phonetic representation" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mm", "en", "userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/users/{userId}/dictionary/{entryId}": {
+      "schema": "DictionaryEntry",
+      "description": "Personal dictionary entries for a user"
+    }
+  }
+}

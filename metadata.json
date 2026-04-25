@@ -1,0 +1,8 @@
+{
+  "name": "Myan-Myanglish",
+  "description": "Smart Myanmar-to-Myanglish converter with cloud sync, offline support, and intelligent phonetic mapping.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": []
+}
